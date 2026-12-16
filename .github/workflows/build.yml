@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,8 +24,8 @@ jobs:
       - name: Build
         run: cd LostMC-Management && mvn -B clean package
 
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: LostMC-Management-jar
-          path: LostMC-Management/target/LostMC-Management-1.0.0.jar
-          if-no-files-found: error
+          tag_name: build-${{ github.run_number }}
+          name: LostMC-Management build ${{ github.run_number }}
+          files: LostMC-Management/target/LostMC-Management-1.0.0.jar
